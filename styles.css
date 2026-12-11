@@ -398,6 +398,10 @@ details.disclosure[open] .summary-chevron {
   min-height: 18px;
 }
 
+.status-hero {
+  margin-top: var(--space-3);
+}
+
 /* Тихий подвал */
 .site-footer {
   border-top: 1px solid var(--line);

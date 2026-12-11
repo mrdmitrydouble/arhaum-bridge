@@ -12,7 +12,7 @@
     }, 3000);
   }
 
-  function fallbackCopy(text, statusEl) {
+  function fallbackCopy(text, statusEl, okMessage) {
     try {
       var area = document.createElement("textarea");
       area.value = text;
@@ -23,25 +23,26 @@
       area.select();
       var ok = document.execCommand("copy");
       document.body.removeChild(area);
-      showStatus(statusEl, ok ? "Скопировано" : "Выдели текст и скопируй вручную");
+      showStatus(statusEl, ok ? okMessage : "Выдели текст и скопируй вручную");
     } catch (e) {
       showStatus(statusEl, "Выдели текст и скопируй вручную");
     }
   }
 
-  function copyText(text, statusEl) {
+  function copyText(text, statusEl, okMessage) {
     if (!text) return;
+    var msg = okMessage || "Скопировано";
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
       navigator.clipboard.writeText(text).then(
         function () {
-          showStatus(statusEl, "Скопировано");
+          showStatus(statusEl, msg);
         },
         function () {
-          fallbackCopy(text, statusEl);
+          fallbackCopy(text, statusEl, msg);
         }
       );
     } else {
-      fallbackCopy(text, statusEl);
+      fallbackCopy(text, statusEl, msg);
     }
   }
 
@@ -51,10 +52,11 @@
       buttons[i].addEventListener("click", function () {
         var targetId = this.getAttribute("data-copy-target");
         var statusId = this.getAttribute("data-copy-status");
+        var okMessage = this.getAttribute("data-copy-message") || "Скопировано";
         var targetEl = targetId ? document.getElementById(targetId) : null;
         var statusEl = statusId ? document.getElementById(statusId) : null;
         if (!targetEl) return;
-        copyText((targetEl.textContent || "").trim(), statusEl);
+        copyText((targetEl.textContent || "").trim(), statusEl, okMessage);
       });
     }
   }
