@@ -307,7 +307,7 @@ details.disclosure:first-of-type {
 details.disclosure summary {
   list-style: none;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) 0;
@@ -338,15 +338,37 @@ details.disclosure summary::-webkit-details-marker {
   margin-top: 2px;
 }
 
-.summary-chevron {
+.summary-toggle {
   flex: none;
-  color: var(--ink-3);
-  font-size: var(--fs-meta);
-  transition: transform 180ms var(--ease);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 140ms var(--ease), filter 140ms var(--ease);
 }
 
-details.disclosure[open] .summary-chevron {
-  transform: rotate(90deg);
+.summary-toggle::before {
+  content: "+";
+}
+
+details.disclosure[open] .summary-toggle::before {
+  content: "−";
+}
+
+details.disclosure summary:hover .summary-toggle {
+  filter: brightness(0.95);
+}
+
+details.disclosure summary:active .summary-toggle {
+  transform: scale(0.94);
 }
 
 .disclosure-body {
@@ -462,7 +484,7 @@ details.disclosure[open] .summary-chevron {
   }
 
   .btn,
-  .summary-chevron {
+  .summary-toggle {
     transition: none;
   }
 }
